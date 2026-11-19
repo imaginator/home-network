@@ -698,8 +698,7 @@ uci set      firewall.@rule[-1].dest='lan'
 uci set      firewall.@rule[-1].dest_port='80'
 uci add_list firewall.@rule[-1].dest_ip='10.7.11.10'
         # bunker from IoT hosts that only speak ipv4
-uci add_list firewall.@rule[-1].dest_ip='::b25a:daff:fe87:ff3c/::ffff:ffff:ffff:ffff' # eno1 from http://blog.dupondje.be/?p=17
-uci add_list firewall.@rule[-1].dest_ip='::b25a:daff:fe87:ff3d/::ffff:ffff:ffff:ffff' # eno2
+uci add_list firewall.@rule[-1].dest_ip='::6e1f:f7ff:feac:63a2/::ffff:ffff:ffff:ffff' # enp6s0 from http://blog.dupondje.be/?p=17
 uci set      firewall.@rule[-1].proto='tcp'
 uci set      firewall.@rule[-1].target='ACCEPT'
 uci commit   firewall.@rule[-1]
@@ -711,8 +710,7 @@ uci set      firewall.@rule[-1].src='*'
 uci set      firewall.@rule[-1].dest='lan'
 uci set      firewall.@rule[-1].dest_port='443'
 uci add_list firewall.@rule[-1].dest_ip='10.7.11.10'                    # bunker from IoT hosts that only speak ipv4
-uci add_list firewall.@rule[-1].dest_ip='::b25a:daff:fe87:ff3c/::ffff:ffff:ffff:ffff' # eno1 from http://blog.dupondje.be/?p=17
-uci add_list firewall.@rule[-1].dest_ip='::b25a:daff:fe87:ff3d/::ffff:ffff:ffff:ffff' # eno2
+uci add_list firewall.@rule[-1].dest_ip='::6e1f:f7ff:feac:63a2/::ffff:ffff:ffff:ffff' # enp6s0 from http://blog.dupondje.be/?p=17
 uci set      firewall.@rule[-1].proto='tcp'
 uci set      firewall.@rule[-1].target='ACCEPT'
 uci commit   firewall.@rule[-1]
