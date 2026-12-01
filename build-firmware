@@ -197,6 +197,7 @@ case $MODEL in
     luci-mod-rpc \
     luci-proto-ipv6 \
     luci-proto-wireguard \
+    mdns-repeater \
     odhcp6c \
     odhcpd \
     qrencode \
