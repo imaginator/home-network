@@ -1014,6 +1014,14 @@ uci commit   dhcp.@host[-1]
 
 uci add      dhcp  host
 uci set      dhcp.@host[-1]=host
+uci set      dhcp.@host[-1].hostid='22'
+uci set      dhcp.@host[-1].mac='62:0b:d0:0f:87:05'
+uci set      dhcp.@host[-1].name='phone-bea'
+uci set      dhcp.@host[-1].dns='1'
+uci commit   dhcp.@host[-1]
+
+uci add      dhcp  host
+uci set      dhcp.@host[-1]=host
 uci set      dhcp.@host[-1].hostid='25'
 uci set      dhcp.@host[-1].name='furrow'
 uci add_list dhcp.@host[-1].mac='34:e1:2d:78:f5:d7' # WiFi
