@@ -11,6 +11,7 @@ EOF
 uci add      system  system
 uci set      system.@system[-1]=system
 uci set      system.@system[-1].clock_hourcycle='h23'
+uci set      system.@system[-1].compat_version='1.1'
 uci set      system.@system[-1].conloglevel='7'
 uci set      system.@system[-1].cronloglevel='7'
 uci set      system.@system[-1].description='Microtik Hex S'
