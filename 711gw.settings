@@ -1016,7 +1016,8 @@ uci commit   dhcp.@host[-1]
 uci add      dhcp  host
 uci set      dhcp.@host[-1]=host
 uci set      dhcp.@host[-1].hostid='22'
-uci set      dhcp.@host[-1].mac='62:0b:d0:0f:87:05'
+uci add_list dhcp.@host[-1].mac='62:0b:d0:0f:87:05' # privacy
+uci add_list dhcp.@host[-1].mac='e0:a3:66:7b:13:d8' # real
 uci set      dhcp.@host[-1].name='phone-bea'
 uci set      dhcp.@host[-1].dns='1'
 uci commit   dhcp.@host[-1]
@@ -1049,13 +1050,6 @@ uci commit   dhcp.@host[-1]
 
 uci add      dhcp  host
 uci set      dhcp.@host[-1]=host
-uci set      dhcp.@host[-1].name='chromecast-tv'
-uci set      dhcp.@host[-1].mac='14:ae:85:70:55:f1'
-uci set      dhcp.@host[-1].dns='1'
-uci commit   dhcp.@host[-1]
-
-uci add      dhcp  host
-uci set      dhcp.@host[-1]=host
 uci set      dhcp.@host[-1].name='imagivision'
 uci set      dhcp.@host[-1].mac='08:9b:27:62:3d:35'
 uci set      dhcp.@host[-1].dns='1'
@@ -1076,17 +1070,16 @@ uci set      dhcp.@host[-1].mac='b0:4a:39:30:1b:4d'
 uci set      dhcp.@host[-1].dns='1'
 uci commit   dhcp.@host[-1]
 
-
 uci add      dhcp  host
 uci set      dhcp.@host[-1]=host
-uci set      dhcp.@host[-1].name='washing-machine'
+uci set      dhcp.@host[-1].name='imagiwash'
 uci set      dhcp.@host[-1].mac='00:1d:63:27:bc:da'
 uci set      dhcp.@host[-1].dns='1'
 uci commit   dhcp.@host[-1]
 
 uci add      dhcp  host
 uci set      dhcp.@host[-1]=host
-uci set      dhcp.@host[-1].name='coffeemachine'
+uci set      dhcp.@host[-1].name='imagibrew'
 uci set      dhcp.@host[-1].mac='00:1d:63:2e:99:00'  # unknown
 uci set      dhcp.@host[-1].dns='1'
 uci commit   dhcp.@host[-1]
