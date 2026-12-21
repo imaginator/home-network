@@ -184,7 +184,11 @@ EOF
 
 uci set      https-dns-proxy.config=main
 uci set      https-dns-proxy.config.force_dns='1'
-uci set      https-dns-proxy.config.force_dns_port='53'  # leave 853 open for DoT/DoH    # 1 = block DoT/DoH bypass
+uci set      https-dns-proxy.config.force_dns_port='53'  # hijack plain DNS only; leave 853/DoT open so Android Private DNS and Apple Private Relay keep working (default would REJECT 853)
+uci set      https-dns-proxy.config.dnsmasq_config_update='*'
+uci set      https-dns-proxy.config.canary_domains_icloud='0'  # never block mask.icloud.com: iOS reads NXDOMAIN as "this network blocks encrypted DNS" (privacy warning, Private Relay off)
+uci set      https-dns-proxy.config.canary_domains_mozilla='0'  # likewise for Firefox's use-application-dns.net canary
+uci set      https-dns-proxy.config.procd_trigger_wan6='0'
 uci set      https-dns-proxy.dns=https-dns-proxy
 uci set      https-dns-proxy.dns.bootstrap_dns='45.90.28.0,45.90.30.0'
 uci set      https-dns-proxy.dns.resolver_url='https://dns.nextdns.io/7c49c8/711gw'
@@ -833,7 +837,6 @@ uci set      dhcp.lan=dhcp
 uci add_list dhcp.lan.dhcp_option='114,urn:ietf:params:capport:unrestricted'
 uci add_list dhcp.lan.dhcp_option='option:dns-server,10.7.11.1'
 uci add_list dhcp.lan.dhcp_option='option:log-server,10.7.11.10'
-uci add_list dhcp.lan.dnr='100 home-network.7c49c8.dns.nextdns.io 45.90.28.0,45.90.30.0,2a07:a8c0::,2a07:a8c1:: alpn=dot,h2,h3'
 uci add_list dhcp.lan.ntp='0.au.pool.ntp.org'
 uci add_list dhcp.lan.ntp='1.au.pool.ntp.org'
 uci add_list dhcp.lan.ntp='2.au.pool.ntp.org'
@@ -843,7 +846,7 @@ uci set      dhcp.lan.dhcpv6='server'
 uci set      dhcp.lan.domain='imagilan'
 uci set      dhcp.lan.interface='lan'
 uci set      dhcp.lan.ip6assign='60'
-uci set      dhcp.lan.leasetime='1h'
+uci set      dhcp.lan.leasetime='24h'
 uci set      dhcp.lan.limit='150'
 uci set      dhcp.lan.ra='server'
 uci set      dhcp.lan.start='100'
@@ -853,7 +856,6 @@ uci set      dhcp.iot=dhcp
 uci add_list dhcp.iot.dhcp_option='114,urn:ietf:params:capport:unrestricted'
 uci add_list dhcp.iot.dhcp_option='option:dns-server,10.7.12.1'
 uci add_list dhcp.iot.dhcp_option='option:log-server,10.7.11.10'
-uci add_list dhcp.iot.dnr='100 home-network.7c49c8.dns.nextdns.io 45.90.28.0,45.90.30.0,2a07:a8c0::,2a07:a8c1:: alpn=dot,h2,h3'
 uci add_list dhcp.iot.ntp='0.au.pool.ntp.org'
 uci add_list dhcp.iot.ntp='1.au.pool.ntp.org'
 uci add_list dhcp.iot.ntp='2.au.pool.ntp.org'
@@ -1052,13 +1054,6 @@ uci add      dhcp  host
 uci set      dhcp.@host[-1]=host
 uci set      dhcp.@host[-1].name='imagivision'
 uci set      dhcp.@host[-1].mac='08:9b:27:62:3d:35'
-uci set      dhcp.@host[-1].dns='1'
-uci commit   dhcp.@host[-1]
-
-uci add      dhcp  host
-uci set      dhcp.@host[-1]=host
-uci set      dhcp.@host[-1].name='ccmini-kitchen'
-uci set      dhcp.@host[-1].mac='14:c1:4e:72:67:41'
 uci set      dhcp.@host[-1].dns='1'
 uci commit   dhcp.@host[-1]
 
